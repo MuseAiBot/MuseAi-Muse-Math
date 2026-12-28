@@ -1,0 +1,108 @@
+/* Muse Math — dark, one mechanic: the batch grid is the page. */
+:root {
+  --bg: #0b0e14;
+  --panel: #121826;
+  --ink: #e8ecf4;
+  --muted: #93a0b8;
+  --lit: #ffb020;
+  --lit-ink: #1a1200;
+  --dim: #2a3350;
+  --checkpoint: #37e0a0;
+  --accent: #ff5c39;
+  --line: #232c44;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 520px at 85% -10%, rgba(255, 176, 32, .16), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(55, 224, 160, .10), transparent 55%),
+    var(--bg);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.55;
+}
+.stage { max-width: 1080px; margin: 0 auto; padding: 48px 22px 72px; }
+.kicker {
+  text-transform: uppercase; letter-spacing: .22em; font-size: .78rem;
+  color: var(--checkpoint); font-weight: 700; margin: 0 0 14px;
+}
+h1 {
+  font-size: clamp(2.4rem, 6.5vw, 4.6rem); line-height: 1.02; margin: 0 0 18px;
+  letter-spacing: -0.02em; font-weight: 900;
+}
+h1 span { color: var(--lit); }
+.rule { max-width: 72ch; color: var(--muted); font-size: 1.08rem; margin: 0 0 34px; }
+.rule em { color: var(--ink); }
+
+.board {
+  background: linear-gradient(180deg, rgba(255,255,255,.03), transparent), var(--panel);
+  border: 1px solid var(--line); border-radius: 20px; padding: 26px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+}
+.readout {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 24px;
+}
+.stat { border-top: 3px solid var(--line); padding-top: 10px; }
+.stat strong { display: block; font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1; font-weight: 900; }
+.stat span { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; }
+.stat.lit { border-color: var(--lit); } .stat.lit strong { color: var(--lit); }
+.stat.dim { border-color: var(--dim); } .stat.dim strong { color: var(--muted); }
+
+.grid { display: grid; gap: 10px; }
+.batch {
+  display: grid; grid-template-columns: 64px repeat(var(--cols, 5), 1fr);
+  gap: 8px; align-items: center;
+}
+.batch-label { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.cell {
+  position: relative; min-height: 40px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: .95rem; font-variant-numeric: tabular-nums;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.cell.action { background: var(--lit); color: var(--lit-ink); box-shadow: 0 4px 18px rgba(255,176,32,.28); }
+.cell.surplus { background: var(--dim); color: var(--muted); }
+.cell.checkpoint { outline: 3px solid var(--checkpoint); outline-offset: 2px; }
+.cell.checkpoint::after {
+  content: "STOP " attr(data-action);
+  position: absolute; top: -11px; right: -4px; z-index: 2;
+  background: var(--checkpoint); color: #03231a; border-radius: 999px;
+  font-size: .62rem; font-weight: 900; letter-spacing: .06em; padding: 2px 7px;
+}
+.legend { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 22px; color: var(--muted); font-size: .9rem; }
+.swatch { display: inline-block; width: 16px; height: 16px; border-radius: 4px; vertical-align: -3px; margin-right: 7px; }
+.swatch.action { background: var(--lit); }
+.swatch.surplus { background: var(--dim); }
+.swatch.checkpoint { background: transparent; outline: 3px solid var(--checkpoint); outline-offset: -3px; }
+.equation {
+  margin: 18px 0 0; padding-top: 16px; border-top: 1px dashed var(--line);
+  font-size: 1.02rem; font-weight: 700;
+}
+
+.controls {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px; margin: 30px 0;
+}
+.controls label { display: grid; gap: 8px; color: var(--muted); font-size: .9rem; font-weight: 700; }
+.controls output { color: var(--lit); font-size: 1.25rem; font-weight: 900; }
+.controls input[type="range"] { width: 100%; accent-color: var(--lit); }
+#reset {
+  align-self: end; cursor: pointer; border: 1px solid var(--accent); color: var(--ink);
+  background: transparent; border-radius: 12px; padding: 12px 16px; font-weight: 800;
+}
+#reset:hover { background: var(--accent); color: #fff; }
+
+.jobs h2 { font-size: 1.6rem; margin: 10px 0 16px; }
+.jobs dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.jobs dl div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.jobs dt { font-size: 1.5rem; font-weight: 900; color: var(--lit); }
+.jobs dd { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+.jobs p { color: var(--muted); max-width: 72ch; }
+code { color: var(--checkpoint); font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+
+@media (max-width: 720px) {
+  .readout { grid-template-columns: repeat(2, 1fr); }
+  .batch { grid-template-columns: 44px repeat(var(--cols, 5), 1fr); gap: 6px; }
+  .cell { min-height: 34px; font-size: .82rem; }
+}
