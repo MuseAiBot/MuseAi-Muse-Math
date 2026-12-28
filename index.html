@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Math — every number gets a job</title>
+<meta name="description" content="Muse Math is Git-FED's batch-number method: when numbers do not multiply straight, preserve every number by assigning each a job. 25 batches of 5 = 125 candidates, 100 cap, 25 surplus.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage">
+  <p class="kicker">Muse Math &middot; Git-FED&rsquo;s batch-number method</p>
+  <h1>25 &times; 5 is not 100.<br><span>It is 125 checked, 100 taken, 25 held.</span></h1>
+  <p class="rule">When numbers do not multiply straight, preserve every number by assigning each a job:
+  candidates checked, action cap, interval checkpoint, batch count, batch size, pacing rate,
+  surplus held, skipped, or carried. The grid below <em>is</em> the method. Move a number and watch its job.</p>
+
+  <section class="board" aria-label="Interactive batch grid">
+    <div class="readout" role="status" aria-live="polite">
+      <div class="stat"><strong id="stat-candidates">125</strong><span>candidates checked</span></div>
+      <div class="stat lit"><strong id="stat-actions">100</strong><span>actions taken (cap)</span></div>
+      <div class="stat dim"><strong id="stat-surplus">25</strong><span>surplus held</span></div>
+      <div class="stat"><strong id="stat-checkpoints">50, 100</strong><span>checkpoints</span></div>
+      <div class="stat"><strong id="stat-pacing">100 min</strong><span>pacing time</span></div>
+    </div>
+
+    <div id="grid" class="grid" aria-label="25 batches of 5 candidates: 100 lit as actions, 25 dim as surplus"></div>
+
+    <div class="legend">
+      <span><i class="swatch action"></i> action taken</span>
+      <span><i class="swatch surplus"></i> surplus held / skipped / carried</span>
+      <span><i class="swatch checkpoint"></i> checkpoint: stop and count</span>
+    </div>
+    <p id="equation" class="equation">25 batches &times; 5 = 125 candidates = 100 actions + 25 surplus &middot; 5 per 5 minutes = 1 per minute &middot; 100 actions = 100 pacing minutes</p>
+  </section>
+
+  <section class="controls" aria-label="Assign each number its job">
+    <label>Batch count <output id="out-batches">25</output>
+      <input id="in-batches" type="range" min="1" max="40" step="1" value="25"></label>
+    <label>Batch size <output id="out-batch-size">5</output>
+      <input id="in-batch-size" type="range" min="1" max="10" step="1" value="5"></label>
+    <label>Action cap <output id="out-cap">100</output>
+      <input id="in-cap" type="range" min="0" max="200" step="5" value="100"></label>
+    <label>Checkpoint interval <output id="out-interval">50</output>
+      <input id="in-interval" type="range" min="5" max="100" step="5" value="50"></label>
+    <label>Pacing rate (actions per 5 minutes) <output id="out-rate">5</output>
+      <input id="in-rate" type="range" min="1" max="25" step="1" value="5"></label>
+    <button id="reset" type="button">Reset to the 2026-12-28 order</button>
+  </section>
+
+  <section class="jobs">
+    <h2>Every number, one job</h2>
+    <dl>
+      <div><dt>25</dt><dd>batch count</dd></div>
+      <div><dt>5</dt><dd>batch size</dd></div>
+      <div><dt>125</dt><dd>candidates checked</dd></div>
+      <div><dt>100</dt><dd>action cap</dd></div>
+      <div><dt>25</dt><dd>surplus held</dd></div>
+      <div><dt>50</dt><dd>interval checkpoint</dd></div>
+      <div><dt>5 / 5 min</dt><dd>pacing rate</dd></div>
+    </dl>
+    <p>25 batches of 5 does not equal 100 actions. The cap plus the surplus make the numbers coexist.
+    Run <code>python3 muse_math.py</code> for the same plan as text, batch by batch.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
