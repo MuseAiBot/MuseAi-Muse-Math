@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Muse Math, please cite it as below."
+title: "Muse Math"
+abstract: >-
+  Muse Math is Git-FED's batch-number method: when numbers do not multiply
+  straight, preserve every number by assigning each a job — candidates
+  checked, action cap, interval checkpoint, batch count, batch size,
+  pacing rate, and surplus held, skipped, or carried. Worked example:
+  25 batches of 5 = 125 candidates checked, cap 100 actions, surplus 25,
+  checkpoints at 50 and 100, 5 per 5 minutes = 1 per minute,
+  100 pacing minutes.
+authors:
+  - name: "Git-FED"
+version: "0.1.0"
+date-released: "2026-12-28"
+license: MIT
+keywords:
+  - batch planning
+  - action cap
+  - surplus
+  - checkpoints
+  - pacing
